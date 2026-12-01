@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ko" class="js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PV 커미션 안내</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --ink:#211B40;
+    --ink-soft:#4A4470;
+    --muted:#6E6890;
+    --paper:#F3F1FB;
+    --card:#FFFFFF;
+    --line:#DCD7EF;
+    --pink:#F0408A;
+    --pink-text:#C21F66;
+    --pink-wash:#FDE6F0;
+    --busy:#E4E0F5;
+    --radius-l:18px;
+    --radius-s:10px;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  button,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:6px}
+
+  .app{max-width:880px;margin:0 auto}
+
+  /* ---------- 헤더: 타이틀 세이프 프레임 ---------- */
+  .hero{padding:22px 22px 0}
+  .frame{
+    position:relative;padding:26px 28px 24px;
+    background:
+      linear-gradient(var(--ink),var(--ink)) left top/20px 2px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) left top/2px 20px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) right top/20px 2px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) right top/2px 20px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) left bottom/20px 2px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) left bottom/2px 20px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) right bottom/20px 2px no-repeat,
+      linear-gradient(var(--ink),var(--ink)) right bottom/2px 20px no-repeat;
+  }
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .hero h1{margin:0;font-size:clamp(34px,7vw,54px);line-height:1.05;font-weight:850;letter-spacing:-.03em}
+  .hero .by{margin:6px 0 0;color:var(--muted);font-size:14px}
+  .price-tag{text-align:right}
+  .price-tag strong{display:block;font-size:clamp(24px,4.4vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .price-tag span{color:var(--muted);font-size:13px}
+
+  .caption{
+    display:inline-block;margin:18px 0 0;padding:7px 14px;border-radius:6px;
+    background:var(--ink);font-weight:700;font-size:clamp(14px,2.6vw,17px);line-height:1.4;
+  }
+  .caption span{
+    background:linear-gradient(90deg,var(--pink) 50%,#fff 50%);
+    background-size:200% 100%;background-position:100% 0;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:sing 2.4s .4s cubic-bezier(.55,0,.35,1) forwards;
+  }
+  @keyframes sing{to{background-position:0 0}}
+
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+  .facts li{padding:4px 11px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;font-weight:600;color:var(--ink-soft)}
+  .facts li.hot{border-color:var(--pink);color:var(--pink-text);background:var(--pink-wash)}
+
+  /* ---------- 타임라인 내비게이션 ---------- */
+  .timeline{position:sticky;top:0;z-index:5;margin:0;padding:14px 22px 12px;background:var(--paper);transition:box-shadow .2s}
+  .timeline.stuck{box-shadow:0 6px 14px -10px rgba(33,27,64,.35)}
+  .timeline-inner{position:relative}
+  .track{position:absolute;top:11px;left:10%;right:10%;height:4px;border-radius:4px;background:var(--line)}
+  .track i{display:block;height:100%;width:0;border-radius:4px;background:var(--pink);transition:width .35s ease}
+  .marks{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin:0;padding:0;list-style:none}
+  .marks button{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:0;border:0;background:none;font-size:13px;font-weight:600;color:var(--muted)}
+  .marks .dot{width:26px;height:26px;border-radius:50%;background:var(--paper);border:3px solid var(--line);transition:border-color .2s,background .2s}
+  .marks button.done .dot{border-color:var(--pink);background:var(--pink)}
+  .marks button[aria-current="true"]{color:var(--ink)}
+  .marks button[aria-current="true"] .dot{border-color:var(--pink);background:var(--card);box-shadow:0 0 0 5px var(--pink-wash)}
+
+  /* ---------- 본문 ---------- */
+  .stage{padding:0 22px 48px}
+  .panel{padding:34px 0 10px;scroll-margin-top:84px}
+  .panel + .panel{border-top:1.5px solid var(--line);margin-top:26px}
+  .js .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
+  .cue{display:flex;align-items:center;gap:8px;margin:18px 0 0;color:var(--muted);font-size:13px;font-weight:600}
+  .cue i{display:block;width:9px;height:9px;border-right:2px solid var(--pink);border-bottom:2px solid var(--pink);transform:rotate(45deg);animation:nudge 1.6s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateY(-2px) rotate(45deg)}50%{transform:translateY(3px) rotate(45deg)}}
+  .end{margin:40px 0 0;text-align:center;color:var(--muted);font-size:14px}
+  .panel h2{margin:0 0 4px;font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .panel h3{margin:26px 0 8px;font-size:16px;font-weight:800}
+  .lead{margin:0 0 14px;color:var(--muted)}
+  .box{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius-l);padding:18px 20px}
+  .note{color:var(--muted);font-size:13.5px}
+  .placeholder{background:#FFF4C2;border-radius:4px;padding:0 3px}
+
+  .scope{margin:0;padding:0;list-style:none}
+  .scope li{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .scope li:last-child{border-bottom:0}
+  .scope b{font-weight:700}
+  .scope span{color:var(--ink-soft)}
+
+  .event{margin:16px 0 0;border:2px solid var(--pink);border-radius:var(--radius-l);background:var(--pink-wash);padding:16px 20px}
+  .event-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .event-head strong{font-size:17px}
+  .seats{display:flex;gap:6px}
+  .seats i{width:16px;height:16px;border-radius:50%;border:2px solid var(--pink);background:var(--pink)}
+  .seats i.used{background:transparent}
+  .event ul{margin:10px 0 0;padding-left:18px}
+  .event li{margin:3px 0}
+  .warn{color:var(--pink-text);font-weight:700}
+
+  .steps{counter-reset:s;margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  .steps li{counter-increment:s;display:flex;align-items:center;gap:8px;padding:7px 13px 7px 8px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;font-size:14px;font-weight:600}
+  .steps li::before{content:counter(s);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:700}
+
+  .plain{margin:0;padding-left:18px}
+  .plain li{margin:5px 0}
+
+  /* 가격표 */
+  .prices{width:100%;border-collapse:collapse}
+  .prices th,.prices td{padding:11px 4px;border-bottom:1px solid var(--line);text-align:left;font-weight:500}
+  .prices tr:last-child th,.prices tr:last-child td{border-bottom:0}
+  .prices td{text-align:right;font-weight:700;white-space:nowrap}
+  .prices small{display:block;color:var(--muted);font-size:12.5px}
+
+  /* 계산기 */
+  .calc{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:14px}
+  .field{margin:0 0 18px}
+  .field:last-child{margin-bottom:0}
+  .label{display:block;font-weight:700;margin:0 0 7px}
+  .stepper{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+  .stepper button{width:42px;height:40px;border:0;background:none;font-size:20px;font-weight:600}
+  .stepper button:disabled{opacity:.3;cursor:default}
+  .stepper output{min-width:58px;text-align:center;font-weight:800;font-size:16px}
+  .time{display:flex;align-items:center;gap:6px}
+  .time input{width:64px;height:40px;padding:0 10px;border:1.5px solid var(--line);border-radius:var(--radius-s);background:var(--card);text-align:center;font-weight:700;font-size:16px}
+  .switch{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:var(--radius-s);background:var(--card);text-align:left;font-weight:600}
+  .switch + .switch{margin-top:8px}
+  .switch small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+  .switch .knob{flex:none;position:relative;width:44px;height:26px;border-radius:999px;background:var(--line);transition:background .2s}
+  .switch .knob::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+  .switch[aria-checked="true"]{border-color:var(--pink)}
+  .switch[aria-checked="true"] .knob{background:var(--pink)}
+  .switch[aria-checked="true"] .knob::after{transform:translateX(18px)}
+  .switch:disabled{opacity:.45;cursor:default}
+  .consent{display:none;margin:8px 0 0;padding:12px 14px;border-radius:var(--radius-s);background:var(--pink-wash);font-size:13.5px}
+  .consent.show{display:block}
+  .consent label{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-weight:700;cursor:pointer}
+  .consent input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--pink)}
+
+  .receipt{position:sticky;top:96px;align-self:start;background:var(--ink);color:#fff;border-radius:var(--radius-l);padding:20px}
+  .receipt h3{margin:0 0 10px;font-size:15px;color:#CFCAE8}
+  .receipt dl{margin:0}
+  .receipt .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px;border-bottom:1px dashed rgba(255,255,255,.18)}
+  .receipt dt{color:#CFCAE8}
+  .receipt dd{margin:0;font-weight:700;white-space:nowrap}
+  .total{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 4px}
+  .total span{color:#CFCAE8;font-size:14px}
+  .total strong{font-size:30px;font-weight:850;letter-spacing:-.02em}
+  .receipt .sub{margin:0 0 14px;color:#CFCAE8;font-size:12.5px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--pink);color:#fff;font-weight:800;font-size:15px}
+  .btn.full{width:100%}
+  .btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+
+  /* 캘린더 */
+  .cal-wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+  .cal-head strong{font-size:18px;font-weight:800}
+  .cal-head button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:16px}
+  .cal-head button:disabled{opacity:.3;cursor:default}
+  .cal{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}
+  .cal th{font-size:12.5px;color:var(--muted);font-weight:600;padding:2px 0}
+  .cal th:first-child{color:var(--pink-text)}
+  .cal td{padding:0}
+  .cal td button{width:100%;aspect-ratio:1/1;max-height:52px;border:0;border-radius:9px;background:var(--card);font-weight:600;font-size:14px;position:relative}
+  .cal td button.busy{background:var(--busy);color:var(--ink-soft)}
+  .cal td button.closed{background:repeating-linear-gradient(135deg,#EEEBF8 0 5px,#fff 5px 10px);color:#A9A4C4;text-decoration:line-through}
+  .cal td button.past{background:transparent;color:#BDB8D6;cursor:default}
+  .cal td button.today{box-shadow:inset 0 0 0 2px var(--ink)}
+  .cal td button.sel{background:var(--pink);color:#fff}
+  .cal td button.due{background:var(--ink);color:#fff}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--muted)}
+  .legend li{display:flex;align-items:center;gap:6px}
+  .legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+  .slots{display:flex;gap:6px;margin:8px 0 4px}
+  .slots i{flex:1;height:10px;border-radius:999px;background:var(--pink)}
+  .slots i.taken{background:var(--line)}
+  .side h3{margin-top:0}
+  .pick{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .pick strong{color:var(--pink-text)}
+
+  /* 신청서 */
+  .summary{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .summary p{margin:0;font-weight:600}
+  .summary strong{font-size:20px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .form-grid .wide{grid-column:1/-1}
+  .input,.textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:var(--radius-s);background:var(--card)}
+  .textarea{min-height:78px;resize:vertical}
+  .input[aria-invalid="true"]{border-color:var(--pink)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:7px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-weight:600;font-size:14px}
+  .chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+  .err{display:none;margin:12px 0 0;padding:10px 14px;border-radius:var(--radius-s);background:var(--pink-wash);color:var(--pink-text);font-weight:700;font-size:14px}
+  .err.show{display:block}
+  .preview{font-family:inherit;margin:0;padding:14px 16px;border-radius:var(--radius-s);background:var(--paper);border:1.5px dashed var(--line);white-space:pre-wrap;font-size:13.5px;line-height:1.7;user-select:all;-webkit-user-select:all}
+  .copy-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 0}
+
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:640px){
+    .hero{padding:16px 14px 0}
+    .frame{padding:20px 18px 18px}
+    .price-tag{text-align:left}
+    .stage{padding:0 14px 40px}
+    .timeline{padding:12px 14px 10px}
+    .marks button{font-size:11.5px}
+    .marks .dot{width:22px;height:22px}
+    .track{top:9px}
+    .calc,.cal-wrap,.form-grid{grid-template-columns:1fr}
+    .receipt{position:static}
+    .scope li{grid-template-columns:1fr;gap:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+    .js .reveal{opacity:1;transform:none}
+    .caption span{background-position:0 0}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <div class="frame">
+      <div class="hero-top">
+        <div>
+          <h1>PV 커미션</h1>
+          <p class="by" id="artistLine"></p>
+        </div>
+        <div class="price-tag">
+          <strong>50,000원부터</strong>
+          <span>1인, 5분 이내 기준</span>
+        </div>
+      </div>
+      <p class="caption"><span>노래에 맞춰 자막과 화면이 함께 움직이는 PV를 만들어요</span></p>
+      <ul class="facts">
+        <li>월 2건만 받아요</li>
+        <li>방송·상업용</li>
+        <li>결제 후 2주 완성</li>
+        <li>수정 2회</li>
+        <li class="hot" id="factRig"></li>
+      </ul>
+    </div>
+    <p class="cue"><i></i>아래로 내리면 안내가 차례로 나와요</p>
+
+  </header>
+
+  <nav class="timeline" id="timeline" aria-label="섹션 바로가기">
+    <div class="timeline-inner">
+      <div class="track"><i id="trackFill"></i></div>
+      <ul class="marks" id="marks"></ul>
+    </div>
+  </nav>
+
+  <main class="stage" id="stage">
+
+    <!-- 안내 -->
+    <section class="panel" id="p-info" aria-labelledby="h-info">
+      <h2 id="h-info">이런 작업을 해 드려요</h2>
+      <p class="lead">일러스트와 믹싱본만 준비해 주시면 영상으로 완성해 드려요.</p>
+      <div class="box">
+        <ul class="scope">
+          <li><b>자막</b><span>가사와 파트를 화면에 넣어요</span></li>
+          <li><b>자막 모션</b><span>노래 박자에 맞춰 자막이 움직여요</span></li>
+          <li><b>화면 모션</b><span>일러스트와 화면 구도가 함께 움직여요</span></li>
+          <li><b>배경·소품</b><span>필요할 때 더해요</span></li>
+          <li><b>리깅</b><span>선착순 3건 무료로 진행해요</span></li>
+        </ul>
+      </div>
+      <p class="note">일러스트와 믹싱은 제공하지 않아요. 신청하시는 분이 준비해 주세요.</p>
+
+      <div class="event">
+        <div class="event-head">
+          <strong>리깅 무료 이벤트</strong>
+          <div class="seats" id="seats" aria-hidden="true"></div>
+        </div>
+        <p style="margin:6px 0 0" id="eventLine"></p>
+        <ul>
+          <li>리깅에는 파츠가 분리된 PSD 파일이 필요해요.</li>
+          <li>파츠 분리 파일이 없으면 1인당 10,000원에 파츠 분리도 해 드려요.</li>
+          <li class="warn">파츠 분리는 일러스트 원저작권자의 허락이 있어야 해요. 허락을 확인하지 못하면 진행하지 않아요.</li>
+        </ul>
+      </div>
+
+      <h3>진행 순서</h3>
+      <ol class="steps">
+        <li>신청</li><li>자료 확인·상담</li><li>결제</li><li>작업</li><li>시안 전달</li><li>수정 (최대 2회)</li><li>최종 전달</li>
+      </ol>
+
+      <h3>수정 안내</h3>
+      <ul class="plain">
+        <li>수정은 총 2회까지 가능해요.</li>
+        <li>수정 사항은 한 번에 모아서 보내 주세요. 나눠서 보내시면 각각 1회로 셉니다.</li>
+        <li>작가 실수로 생긴 수정은 횟수에서 빼지 않아요. (오탈자, 가사 누락, 싱크 오류, 요청과 다른 부분 등)</li>
+        <li>컨셉이나 구성을 통째로 바꾸는 요청은 수정 범위에 들어가지 않아요.</li>
+      </ul>
+    </section>
+
+    <!-- 가격·견적 -->
+    <section class="panel" id="p-price" aria-labelledby="h-price">
+      <h2 id="h-price">가격과 견적</h2>
+      <p class="lead">아래 항목 외에는 추가금이 없어요.</p>
+      <div class="box">
+        <table class="prices">
+          <tr><th>기본<small>1인, 5분 이내</small></th><td>50,000원</td></tr>
+          <tr><th>인원 추가<small>1인당</small></th><td>+20,000원</td></tr>
+          <tr><th>5분 초과<small>1분당, 남는 초는 1분으로 올려 계산</small></th><td>+5,000원</td></tr>
+          <tr><th>파츠 분리<small>리깅할 때, 파츠 분리 PSD가 없으면 1인당</small></th><td>+10,000원</td></tr>
+          <tr><th>리깅<small id="rigPriceNote"></small></th><td id="rigPriceCell"></td></tr>
+        </table>
+      </div>
+
+      <h3>견적 계산기</h3>
+      <div class="calc">
+        <div class="box">
+          <div class="field">
+            <span class="label" id="lb-people">인원</span>
+            <div class="stepper" role="group" aria-labelledby="lb-people">
+              <button type="button" id="pMinus" aria-label="인원 줄이기">−</button>
+              <output id="pOut" aria-live="polite">1인</output>
+              <button type="button" id="pPlus" aria-label="인원 늘리기">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label" id="lb-len">영상 길이</span>
+            <div class="time" role="group" aria-labelledby="lb-len">
+              <input type="number" id="lenMin" min="0" max="30" value="4" inputmode="numeric" aria-label="분"> 분
+              <input type="number" id="lenSec" min="0" max="59" value="0" inputmode="numeric" aria-label="초"> 초
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">리깅</span>
+            <button type="button" class="switch" role="switch" aria-checked="false" id="swRig">
+              <span>리깅 희망<small id="rigHint"></small></span><span class="knob"></span>
+            </button>
+            <button type="button" class="switch" role="switch" aria-checked="false" id="swParts" disabled>
+              <span>파츠 분리도 필요해요<small>파츠 분리 PSD가 없을 때, 1인당 10,000원</small></span><span class="knob"></span>
+            </button>
+            <div class="consent" id="consent">
+              파츠 분리는 일러스트 원저작권자(일러스트 작가님)의 허락이 있어야 진행할 수 있어요.
+              <label><input type="checkbox" id="ckConsent"> 원저작권자에게 파츠 분리 허락을 받았어요</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="receipt" aria-live="polite">
+          <h3>예상 견적</h3>
+          <dl id="rcptRows"></dl>
+          <div class="total"><span>합계</span><strong id="rcptTotal">50,000원</strong></div>
+          <p class="sub" id="rcptSub">자료를 확인한 뒤 최종 금액을 안내해 드려요.</p>
+          <button type="button" class="btn full" id="toForm">이 견적으로 신청서 쓰기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 일정 -->
+    <section class="panel" id="p-cal" aria-labelledby="h-cal">
+      <h2 id="h-cal">작업 일정</h2>
+      <p class="lead">날짜를 누르면 그날 결제했을 때의 예상 완료일을 보여 드려요.</p>
+      <div class="cal-wrap">
+        <div class="box">
+          <div class="cal-head">
+            <button type="button" id="calPrev" aria-label="이전 달">◀</button>
+            <strong id="calTitle"></strong>
+            <button type="button" id="calNext" aria-label="다음 달">▶</button>
+          </div>
+          <table class="cal" id="cal" aria-describedby="calTitle"></table>
+          <ul class="legend">
+            <li><i style="background:var(--busy)"></i>작업 중</li>
+            <li><i style="background:repeating-linear-gradient(135deg,#EEEBF8 0 3px,#fff 3px 6px);border:1px solid var(--line)"></i>휴무</li>
+            <li><i style="box-shadow:inset 0 0 0 2px var(--ink)"></i>오늘</li>
+            <li><i style="background:var(--pink)"></i>결제일</li>
+            <li><i style="background:var(--ink)"></i>예상 완료일</li>
+          </ul>
+        </div>
+        <div class="box side">
+          <h3 id="slotTitle"></h3>
+          <div class="slots" id="slotBar"></div>
+          <p class="note" id="slotNote" style="margin:4px 0 0"></p>
+          <div class="pick" id="pick">
+            <p class="note" style="margin:0">달력에서 날짜를 골라 보세요.</p>
+          </div>
+          <p class="note" style="margin:14px 0 0">작업 기간은 자료가 모두 도착한 날부터 계산해요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 신청서 -->
+    <section class="panel" id="p-form" aria-labelledby="h-form">
+      <h2 id="h-form">신청서 작성</h2>
+      <p class="lead">작성한 뒤 복사해서 아트머그 신청서에 붙여 넣어 주세요.</p>
+
+      <div class="box summary">
+        <p id="sumLine"></p>
+        <button type="button" class="btn ghost" id="toPrice">견적 바꾸기</button>
+      </div>
+
+      <div class="box" style="margin-top:14px">
+        <div class="form-grid">
+          <div class="field">
+            <label class="label" for="fSong">곡명</label>
+            <input class="input" id="fSong" autocomplete="off">
+          </div>
+          <div class="field">
+            <label class="label" for="fName">신청자명</label>
+            <input class="input" id="fName" autocomplete="off">
+          </div>
+          <div class="field wide">
+            <label class="label" for="fLineup">라인업 (크레딧 표기)</label>
+            <textarea class="textarea" id="fLineup" placeholder="예) Vocal 홍길동 / Mix 김철수 / Illust 이영희"></textarea>
+          </div>
+          <div class="field wide">
+            <label class="label" for="fMood">원하는 분위기 / 레퍼런스</label>
+            <textarea class="textarea" id="fMood" placeholder="원하는 느낌이나 참고 영상 제목을 적어 주세요"></textarea>
+          </div>
+          <div class="field">
+            <label class="label" for="fDate">업로드 희망일 (있다면)</label>
+            <input class="input" type="date" id="fDate">
+          </div>
+          <div class="field wide">
+            <span class="label" id="lb-files">보내 주실 파일</span>
+            <div class="chips" role="group" aria-labelledby="lb-files" id="fileChips"></div>
+          </div>
+        </div>
+      </div>
+
+      <h3>미리보기</h3>
+      <pre class="preview" id="preview"></pre>
+      <div class="err" id="err" role="alert"></div>
+      <div class="copy-row">
+        <button type="button" class="btn" id="copyBtn">신청 내용 복사하기</button>
+        <span class="note">복사한 뒤 아트머그 신청서에 붙여 넣어 주세요.</span>
+      </div>
+    </section>
+
+    <!-- 유의사항 -->
+    <section class="panel" id="p-rules" aria-labelledby="h-rules">
+      <h2 id="h-rules">유의사항</h2>
+      <p class="lead">신청하시기 전에 꼭 읽어 주세요. 읽지 않아 생긴 불이익은 책임지지 않아요.</p>
+      <div class="box">
+        <ul class="plain">
+          <li>방송·상업용으로만 작업해요.</li>
+          <li>영상 속 라인업에 <span id="ruleName"></span> 표기를 부탁드려요.</li>
+          <li>완성작은 포트폴리오로 쓸 수 있어요. 비공개를 원하시면 신청할 때 말씀해 주세요.</li>
+          <li>보내 주신 음원과 일러스트는 신청자분께 사용 권한이 있는 것으로 보고 작업해요.</li>
+          <li class="warn">파츠 분리와 리깅은 원저작권자의 허락을 받은 일러스트만 진행해요. 허락과 관련해 생기는 문제의 책임은 신청자분께 있어요.</li>
+          <li>프로젝트 원본 파일은 드리지 않아요.</li>
+          <li>무단 2차 가공, 재배포, AI 학습 이용을 금지해요.</li>
+          <li>환불: 작업 시작 전에는 전액 환불해 드려요. 작업 시작 후에는 <span class="placeholder">[부분 환불 / 환불 불가]</span>예요.</li>
+          <li><span class="placeholder">[7일]</span> 넘게 연락이 닿지 않으면 그때까지의 작업물로 마감할 수 있어요.</li>
+        </ul>
+      </div>
+    </section>
+
+    <p class="end reveal">궁금한 점은 아트머그 문의로 편하게 남겨 주세요. 감사합니다.</p>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   여기만 고치면 돼요
+   ========================================================= */
+const CONFIG = {
+  artistName: "휘비",
+
+  basePrice: 50000,        // 기본가 (1인, 5분 이내)
+  baseMinutes: 5,          // 기본가에 포함된 길이(분)
+  perExtraMinute: 5000,    // 5분 초과 1분당
+  perExtraPerson: 20000,   // 인원 추가 1인당
+  perPartsPerson: 10000,   // 파츠 분리 1인당
+  maxPeople: 10,
+
+  workDays: 14,            // 결제일로부터 작업 기간
+  slotsPerMonth: 2,        // 한 달에 받는 건수
+
+  rigFreeTotal: 3,         // 리깅 무료 이벤트 총 건수
+  rigFreeUsed: 0,          // 지금까지 사용된 건수 (신청 받을 때마다 +1)
+  rigAfterEvent: "별도 문의", // 이벤트가 끝난 뒤 리깅 안내 문구
+
+  // 받은 작업: 결제일(시작일)만 적으면 작업 기간만큼 달력에 '작업 중'으로 표시돼요.
+  bookings: [
+    // { start: "2026-12-03" },
+  ],
+  // 휴무일
+  closedDays: [
+    // "2026-12-25",
+  ],
+};
+/* ========================================================= */
+
+const $ = id => document.getElementById(id);
+const won = n => n.toLocaleString("ko-KR") + "원";
+const pad = n => String(n).padStart(2, "0");
+const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+const fmtDate = d => `${d.getMonth() + 1}월 ${d.getDate()}일 (${WEEK[d.getDay()]})`;
+
+const rigLeft = () => Math.max(0, CONFIG.rigFreeTotal - CONFIG.rigFreeUsed);
+
+/* ---------- 공통 문구 ---------- */
+$("artistLine").textContent = `${CONFIG.artistName} 작가`;
+$("ruleName").textContent = CONFIG.artistName;
+$("factRig").textContent = rigLeft() ? `리깅 무료 ${rigLeft()}건 남음` : "리깅 이벤트 마감";
+$("seats").innerHTML = Array.from({ length: CONFIG.rigFreeTotal }, (_, i) =>
+  `<i class="${i < CONFIG.rigFreeUsed ? "used" : ""}"></i>`).join("");
+$("eventLine").textContent = rigLeft()
+  ? `선착순 ${CONFIG.rigFreeTotal}건까지 리깅을 무료로 해 드려요. 지금 ${rigLeft()}건 남았어요.`
+  : `이벤트가 마감됐어요. 리깅은 ${CONFIG.rigAfterEvent}로 안내해 드려요.`;
+$("rigPriceNote").textContent = rigLeft() ? `선착순 ${CONFIG.rigFreeTotal}건 이벤트, ${rigLeft()}건 남음` : "이벤트 마감";
+$("rigPriceCell").textContent = rigLeft() ? "무료" : CONFIG.rigAfterEvent;
+$("rigHint").textContent = rigLeft() ? `이벤트 무료, ${rigLeft()}건 남음` : CONFIG.rigAfterEvent;
+
+/* ---------- 스크롤 내비게이션 ---------- */
+const PAGES = [
+  { id: "info",  name: "안내" },
+  { id: "price", name: "가격·견적" },
+  { id: "cal",   name: "일정" },
+  { id: "form",  name: "신청서" },
+  { id: "rules", name: "유의사항" },
+];
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("marks").innerHTML = PAGES.map((p, i) =>
+  `<li><button type="button" id="t-${p.id}" aria-controls="p-${p.id}" data-i="${i}"><span class="dot"></span>${p.name}</button></li>`).join("");
+$("marks").addEventListener("click", e => {
+  const b = e.target.closest("button[data-i]");
+  if (b) go(+b.dataset.i);
+});
+
+function go(i) {
+  $("p-" + PAGES[i].id).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+}
+
+let active = -1;
+function setActive(i) {
+  if (i === active) return;
+  active = i;
+  PAGES.forEach((p, j) => {
+    const t = $("t-" + p.id);
+    if (j === i) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current");
+    t.classList.toggle("done", j < i);
+  });
+  $("trackFill").style.width = (i / (PAGES.length - 1) * 100) + "%";
+}
+
+// 화면 가운데를 지나는 섹션을 현재 위치로 표시
+const visible = new Map();
+const atBottom = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && scrollY > 0;
+function updateActive() {
+  if (atBottom()) {                       // 맨 아래까지 내리면 마지막 섹션
+    setActive(PAGES.length - 1);
+    document.querySelectorAll(".reveal:not(.in)").forEach(el => el.classList.add("in"));
+    return;
+  }
+  const idx = PAGES.findIndex(p => visible.get("p-" + p.id));
+  if (idx >= 0) setActive(idx);
+}
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => visible.set(en.target.id, en.isIntersecting));
+  updateActive();
+}, { rootMargin: "-35% 0px -55% 0px" });
+PAGES.forEach(p => spy.observe($("p-" + p.id)));
+
+addEventListener("scroll", () => {
+  updateActive();
+  $("timeline").classList.toggle("stuck", scrollY > 0 && $("timeline").getBoundingClientRect().top <= 0);
+}, { passive: true });
+
+// 스크롤하면 하나씩 나타나기
+document.querySelectorAll(".panel").forEach(panel => {
+  [...panel.children].forEach((el, i) => {
+    el.classList.add("reveal");
+    el.style.transitionDelay = Math.min(i, 4) * 90 + "ms";
+  });
+});
+const revealer = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add("in");
+    revealer.unobserve(en.target);
+  });
+}, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
+document.querySelectorAll(".reveal").forEach(el => revealer.observe(el));
+
+/* ---------- 견적 ---------- */
+const state = { people: 1, min: 4, sec: 0, rig: false, parts: false, consent: false };
+
+function quote() {
+  const s = state;
+  const lenSec = s.min * 60 + s.sec;
+  const overMin = Math.ceil(Math.max(0, lenSec - CONFIG.baseMinutes * 60) / 60);
+  const rows = [["기본 (1인, 5분 이내)", CONFIG.basePrice]];
+  if (s.people > 1) rows.push([`인원 추가 ${s.people - 1}명`, (s.people - 1) * CONFIG.perExtraPerson]);
+  if (overMin > 0) rows.push([`5분 초과 ${overMin}분`, overMin * CONFIG.perExtraMinute]);
+  let rigText = null;
+  if (s.rig) {
+    rigText = rigLeft() ? "무료" : CONFIG.rigAfterEvent;
+    rows.push(["리깅", rigText]);
+    if (s.parts) rows.push([`파츠 분리 ${s.people}인`, s.people * CONFIG.perPartsPerson]);
+  }
+  const total = rows.reduce((a, r) => a + (typeof r[1] === "number" ? r[1] : 0), 0);
+  return { rows, total, rigExtra: s.rig && !rigLeft() };
+}
+
+function lenText() { return `${state.min}분${state.sec ? " " + state.sec + "초" : ""}`; }
+
+function renderCalc() {
+  const q = quote();
+  $("pOut").textContent = state.people + "인";
+  $("pMinus").disabled = state.people <= 1;
+  $("pPlus").disabled = state.people >= CONFIG.maxPeople;
+  $("swRig").setAttribute("aria-checked", state.rig);
+  $("swParts").disabled = !state.rig;
+  $("swParts").setAttribute("aria-checked", state.rig && state.parts);
+  $("consent").classList.toggle("show", state.rig && state.parts);
+  $("ckConsent").checked = state.consent;
+  $("rcptRows").innerHTML = q.rows.map(([k, v]) =>
+    `<div class="row"><dt>${k}</dt><dd>${typeof v === "number" ? won(v) : v}</dd></div>`).join("");
+  $("rcptTotal").textContent = won(q.total) + (q.rigExtra ? " +α" : "");
+  renderForm();
+  $("rcptSub").textContent = q.rigExtra
+    ? `리깅은 ${CONFIG.rigAfterEvent}예요. 자료를 확인한 뒤 최종 금액을 안내해 드려요.`
+    : "자료를 확인한 뒤 최종 금액을 안내해 드려요.";
+}
+
+$("pMinus").onclick = () => { state.people = Math.max(1, state.people - 1); renderCalc(); };
+$("pPlus").onclick  = () => { state.people = Math.min(CONFIG.maxPeople, state.people + 1); renderCalc(); };
+function readLen() {
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, Math.floor(+v || 0)));
+  state.min = clamp($("lenMin").value, 0, 30);
+  state.sec = clamp($("lenSec").value, 0, 59);
+  renderCalc();
+}
+$("lenMin").addEventListener("input", readLen);
+$("lenSec").addEventListener("input", readLen);
+$("lenMin").addEventListener("change", () => { $("lenMin").value = state.min; });
+$("lenSec").addEventListener("change", () => { $("lenSec").value = state.sec; });
+$("swRig").onclick = () => { state.rig = !state.rig; if (!state.rig) { state.parts = false; state.consent = false; } renderCalc(); };
+$("swParts").onclick = () => { state.parts = !state.parts; if (!state.parts) state.consent = false; renderCalc(); };
+$("ckConsent").onchange = e => { state.consent = e.target.checked; renderCalc(); };
+$("toForm").onclick = () => go(PAGES.findIndex(p => p.id === "form"));
+$("toPrice").onclick = () => go(PAGES.findIndex(p => p.id === "price"));
+
+/* ---------- 캘린더 ---------- */
+const today = new Date(); today.setHours(0, 0, 0, 0);
+let view = new Date(today.getFullYear(), today.getMonth(), 1);
+let picked = null;
+
+const busySet = new Set();
+CONFIG.bookings.forEach(b => {
+  const s = parse(b.start);
+  for (let i = 0; i < CONFIG.workDays; i++) busySet.add(keyOf(addDays(s, i)));
+});
+const closedSet = new Set(CONFIG.closedDays);
+const bookedIn = (y, m) => CONFIG.bookings.filter(b => { const d = parse(b.start); return d.getFullYear() === y && d.getMonth() === m; }).length;
+
+function renderCal() {
+  const y = view.getFullYear(), m = view.getMonth();
+  $("calTitle").textContent = `${y}년 ${m + 1}월`;
+  $("calPrev").disabled = y === today.getFullYear() && m === today.getMonth();
+  const first = new Date(y, m, 1).getDay();
+  const days = new Date(y, m + 1, 0).getDate();
+  const due = picked ? keyOf(addDays(picked, CONFIG.workDays)) : null;
+  let html = "<thead><tr>" + WEEK.map(w => `<th scope="col">${w}</th>`).join("") + "</tr></thead><tbody><tr>";
+  for (let i = 0; i < first; i++) html += "<td></td>";
+  for (let d = 1; d <= days; d++) {
+    const date = new Date(y, m, d), k = keyOf(date);
+    const cls = [];
+    let label = `${m + 1}월 ${d}일`;
+    if (date < today) cls.push("past");
+    else if (closedSet.has(k)) { cls.push("closed"); label += ", 휴무"; }
+    else if (busySet.has(k)) { cls.push("busy"); label += ", 작업 중"; }
+    if (+date === +today) { cls.push("today"); label += ", 오늘"; }
+    if (picked && k === keyOf(picked)) { cls.push("sel"); label += ", 선택한 결제일"; }
+    if (k === due) { cls.push("due"); label += ", 예상 완료일"; }
+    html += `<td><button type="button" class="${cls.join(" ")}" data-k="${k}" aria-label="${label}" ${date < today ? "disabled" : ""}>${d}</button></td>`;
+    if ((first + d) % 7 === 0 && d !== days) html += "</tr><tr>";
+  }
+  html += "</tr></tbody>";
+  $("cal").innerHTML = html;
+
+  const used = Math.min(CONFIG.slotsPerMonth, bookedIn(y, m));
+  const left = CONFIG.slotsPerMonth - used;
+  $("slotTitle").textContent = `${m + 1}월 슬롯`;
+  $("slotBar").innerHTML = Array.from({ length: CONFIG.slotsPerMonth }, (_, i) =>
+    `<i class="${i < used ? "taken" : ""}"></i>`).join("");
+  $("slotNote").textContent = left ? `${CONFIG.slotsPerMonth}건 중 ${left}건 남았어요.` : "이 달 슬롯이 모두 찼어요.";
+  renderPick();
+}
+
+function renderPick() {
+  if (!picked) return;
+  const due = addDays(picked, CONFIG.workDays);
+  const full = bookedIn(picked.getFullYear(), picked.getMonth()) >= CONFIG.slotsPerMonth;
+  const k = keyOf(picked);
+  let msg = `<p style="margin:0">${fmtDate(picked)}에 결제하면<br>예상 완료일은 <strong>${fmtDate(due)}</strong>이에요.</p>`;
+  if (closedSet.has(k)) msg += `<p class="note" style="margin:6px 0 0">이날은 휴무라 다음 날부터 작업을 시작해요.</p>`;
+  if (full) msg += `<p class="warn" style="margin:6px 0 0">${picked.getMonth() + 1}월 슬롯이 모두 찼어요. 다음 달로 신청해 주세요.</p>`;
+  $("pick").innerHTML = msg;
+}
+
+$("cal").addEventListener("click", e => {
+  const b = e.target.closest("button[data-k]");
+  if (!b || b.disabled) return;
+  picked = parse(b.dataset.k);
+  renderCal();
+});
+$("calPrev").onclick = () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); renderCal(); };
+$("calNext").onclick = () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderCal(); };
+
+/* ---------- 신청서 ---------- */
+const FILES = ["믹싱본", "일러스트", "파트 분배표", "가사", "파츠 분리 PSD"];
+const files = new Set();
+$("fileChips").innerHTML = FILES.map(f => `<button type="button" class="chip" aria-pressed="false" data-f="${f}">${f}</button>`).join("");
+$("fileChips").addEventListener("click", e => {
+  const b = e.target.closest("button[data-f]");
+  if (!b) return;
+  const f = b.dataset.f;
+  files.has(f) ? files.delete(f) : files.add(f);
+  b.setAttribute("aria-pressed", files.has(f));
+  renderForm();
+});
+["fSong", "fName", "fLineup", "fMood", "fDate"].forEach(id => $(id).addEventListener("input", () => {
+  $(id).removeAttribute("aria-invalid");
+  renderForm();
+}));
+
+function buildText() {
+  const q = quote();
+  const v = id => $(id).value.trim();
+  const rig = state.rig ? `O (${rigLeft() ? "무료 이벤트" : CONFIG.rigAfterEvent})` : "X";
+  const parts = state.rig && state.parts ? `O / 원저작권자 허락: ${state.consent ? "O" : "X"}` : "X";
+  const breakdown = q.rows.map(([k, val]) => `${k} ${typeof val === "number" ? won(val) : val}`).join(" + ");
+  return [
+    "[PV 커미션 신청서]",
+    `곡명 : ${v("fSong")}`,
+    `신청자명 : ${v("fName")}`,
+    `인원 수 : ${state.people}인`,
+    `영상 길이 : ${lenText()}`,
+    `라인업 : ${v("fLineup")}`,
+    `리깅 희망 : ${rig}`,
+    `파츠 분리 : ${parts}`,
+    `원하는 분위기 / 레퍼런스 : ${v("fMood")}`,
+    `업로드 희망일 : ${v("fDate")}`,
+    `보내 주실 파일 : ${[...files].join(", ")}`,
+    `예상 견적 : ${won(q.total)}${q.rigExtra ? " + 리깅 " + CONFIG.rigAfterEvent : ""}`,
+    `  (${breakdown})`,
+  ].join("\n");
+}
+
+function renderForm() {
+  const q = quote();
+  const bits = [`${state.people}인`, lenText()];
+  if (state.rig) bits.push(state.parts ? "리깅 + 파츠 분리" : "리깅");
+  $("sumLine").innerHTML = `${bits.join(", ")}<br><strong>${won(q.total)}${q.rigExtra ? " +α" : ""}</strong>`;
+  $("preview").textContent = buildText();
+}
+
+function showErr(msg) { const e = $("err"); e.textContent = msg; e.classList.toggle("show", !!msg); }
+
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly", "");
+  ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (_) {}
+  ta.remove();
+  return ok;
+}
+
+$("copyBtn").onclick = async () => {
+  const missing = [];
+  [["fSong", "곡명"], ["fName", "신청자명"]].forEach(([id, name]) => {
+    if (!$(id).value.trim()) { missing.push(name); $(id).setAttribute("aria-invalid", "true"); }
+  });
+  if (missing.length) { showErr(`${missing.join(", ")}을 적어 주세요.`); return; }
+  if (state.rig && state.parts && !state.consent) {
+    showErr("파츠 분리는 원저작권자의 허락이 있어야 해요. 가격·견적 페이지에서 허락 여부를 확인해 주세요.");
+    return;
+  }
+  showErr("");
+  const ok = await copyText(buildText());
+  if (ok) toast("복사했어요. 아트머그 신청서에 붙여 넣어 주세요.");
+  else {
+    const r = document.createRange(); r.selectNodeContents($("preview"));
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    toast("자동 복사가 막혀 있어요. 선택된 미리보기 글을 직접 복사해 주세요.");
+  }
+};
+
+/* ---------- 시작 ---------- */
+renderCalc();
+renderCal();
+setActive(0);
+</script>
+</body>
+</html>
