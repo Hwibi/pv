@@ -533,8 +533,8 @@
    여기만 고치면 돼요
    ========================================================= */
 const CONFIG = {
-  // 구글 시트 주소 중 /d/ 와 /edit 사이의 글자. 시트에 적은 값이 아래 기본값보다 우선해요.
-  sheetId: "1slMzhxSYlvc_TalOn8fTfb1C_SLxTUgDX58rlRAFVtw",
+  // 상세페이지 전용 구글 시트 주소 (주소를 통째로 붙여 넣으면 돼요). 비워 두면 아래 기본값을 써요.
+  sheetId: "1BI77JpvsmoPTd1xEk6x0GxVr4K5aQgXqbFp-QAj6PcU",
 
   artistName: "휘비",
 
@@ -1075,7 +1075,7 @@ $("copyBtn").onclick = async () => {
 };
 
 /* ---------- 구글 시트 연동 ---------- */
-// 시트의 '포트폴리오'(첫 번째 탭), '설정', '일정' 탭을 읽어서 페이지에 반영해요.
+// 시트의 '포트폴리오', '설정', '일정' 탭을 읽어서 페이지에 반영해요. 시트는 읽기만 하고 고치지 않아요.
 // 시트를 못 불러오면 위 CONFIG 값으로 보여 줘요.
 const SETTING_KEYS = {
   "작가명": ["artistName", "text"],
@@ -1164,9 +1164,11 @@ function applySchedule(t) {
 }
 
 function loadSheet() {
-  if (!CONFIG.sheetId) return;
+  const m = String(CONFIG.sheetId || "").match(/(?:\/d\/)?([\w-]{25,})/);
+  if (!m) return;
+  CONFIG.sheetId = m[1];
   Promise.allSettled([
-    loadTab("gid=0").then(applyPortfolio),
+    loadTab("sheet=" + encodeURIComponent("포트폴리오")).then(applyPortfolio),
     loadTab("sheet=" + encodeURIComponent("설정")).then(applySettings),
     loadTab("sheet=" + encodeURIComponent("일정")).then(applySchedule),
   ]).then(() => {
