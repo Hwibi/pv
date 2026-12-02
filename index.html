@@ -121,11 +121,6 @@
   .plain li{margin:5px 0}
 
   /* 포트폴리오 */
-  .reel-cats{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 12px;padding:0 2px;border-bottom:1.5px solid var(--line)}
-  .reel-cats:empty{display:none}
-  .reel-cats button{position:relative;padding:8px 0 10px;border:0;background:none;font-weight:700;font-size:15px;color:var(--muted)}
-  .reel-cats button[aria-pressed="true"]{color:var(--ink)}
-  .reel-cats button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1.5px;height:3px;border-radius:3px;background:var(--pink)}
   .screen{position:relative;border-radius:var(--radius-l) var(--radius-l) 0 0;overflow:hidden;background:#000}
   .screen-view{position:relative;aspect-ratio:16/9;touch-action:pan-y}
   .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
@@ -364,7 +359,6 @@
     <section class="panel" id="p-port" aria-labelledby="h-port">
       <h2 id="h-port">포트폴리오</h2>
       <p class="lead">아래 필름에서 작업물을 고르거나 양옆 버튼으로 넘겨 보세요.</p>
-      <div class="reel-cats" id="reelCats" role="group" aria-label="작업물 종류"></div>
       <div class="screen" id="reel" role="region" aria-roledescription="carousel" aria-label="포트폴리오" tabindex="-1">
         <div class="screen-view" id="reelView">
           <div id="reelTrack"></div>
@@ -764,7 +758,7 @@ const revealer = new IntersectionObserver(entries => {
 document.querySelectorAll(".reveal").forEach(el => revealer.observe(el));
 
 /* ---------- 포트폴리오 ---------- */
-const reel = { i: 0, all: [], items: [], cat: "전체" };
+const reel = { i: 0, all: [], items: [] };
 const okUrl = u => /^https?:\/\//i.test(String(u || "").trim());
 const ytId = url => { const m = String(url).match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([\w-]{11})/); return m ? m[1] : null; };
 const isFile = url => /\.(mp4|webm|mov)(\?|#|$)/i.test(url);
@@ -778,19 +772,8 @@ const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 
 function setPortfolio(list) {
   reel.all = list.filter(v => v && okUrl(v.url)).map(v => ({ url: String(v.url).trim(), title: v.title || "", category: v.category || "" }));
-  const cats = [...new Set(reel.all.map(v => v.category).filter(Boolean))];
-  if (!cats.includes(reel.cat)) reel.cat = "전체";
-  $("reelCats").innerHTML = cats.length > 1 ? ["전체", ...cats].map(c =>
-    `<button type="button" data-cat="${esc(c)}" aria-pressed="${c === reel.cat}">${esc(c)}</button>`).join("") : "";
   renderReel();
 }
-$("reelCats").addEventListener("click", e => {
-  const b = e.target.closest("button[data-cat]");
-  if (!b) return;
-  reel.cat = b.dataset.cat;
-  $("reelCats").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-  renderReel();
-});
 
 function slideIdle(v) {
   const img = imgSrc(v.url);
@@ -812,7 +795,7 @@ function slidePlay(v) {
 }
 
 function renderReel() {
-  reel.items = reel.cat === "전체" ? reel.all : reel.all.filter(v => v.category === reel.cat);
+  reel.items = reel.all;
   reel.i = 0;
   const n = reel.items.length;
   $("reelView").classList.remove("playing");
