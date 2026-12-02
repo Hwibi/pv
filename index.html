@@ -139,6 +139,13 @@
   .reel-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:14px 2px 0}
   .reel-meta p{margin:0;font-weight:700;font-size:16px}
   .reel-meta span{flex:none;color:var(--muted);font-size:13.5px;font-weight:600}
+  .reel-cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .reel-cats:empty{display:none}
+  .reel-cats button{padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-weight:600;font-size:14px}
+  .reel-cats button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+  .reel-cat{display:inline-block;margin:0 8px 0 0;padding:2px 9px;border-radius:6px;background:var(--pink-wash);color:var(--pink-text);font-size:12.5px;font-weight:700;vertical-align:2px}
+  .reel-cat:empty{display:none}
+  .slide img{display:block;width:100%;height:100%;object-fit:contain;background:var(--ink)}
   .reel-dots{display:flex;gap:6px;margin:10px 2px 0}
   .reel-dots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:var(--line);transition:width .25s,background .25s}
   .reel-dots button[aria-current="true"]{width:24px;background:var(--pink)}
@@ -277,16 +284,16 @@
           <p class="by" id="artistLine"></p>
         </div>
         <div class="price-tag">
-          <strong>50,000원부터</strong>
-          <span>1인, 5분 이내 기준</span>
+          <strong><span data-c="basePrice"></span>부터</strong>
+          <span>1인, <span data-c="baseMinutes"></span>분 이내 기준</span>
         </div>
       </div>
       <p class="caption"><span>노래에 맞춰 자막과 화면이 함께 움직이는 PV를 만들어요</span></p>
       <ul class="facts">
-        <li>월 2건만 받아요</li>
+        <li>월 <span data-c="slotsPerMonth"></span>건만 받아요</li>
         <li>방송·상업용</li>
-        <li>결제 후 2주 완성</li>
-        <li>수정 2회</li>
+        <li>결제 후 <span data-c="workPeriod"></span> 완성</li>
+        <li>수정 <span data-c="revisions"></span>회</li>
         <li class="hot" id="factRig"></li>
       </ul>
     </div>
@@ -313,7 +320,7 @@
           <li><b>자막 모션</b><span>노래 박자에 맞춰 자막이 움직여요</span></li>
           <li><b>화면 모션</b><span>일러스트와 화면 구도가 함께 움직여요</span></li>
           <li><b>배경·소품</b><span>필요할 때 더해요</span></li>
-          <li><b>리깅</b><span>선착순 3건 무료로 진행해요</span></li>
+          <li><b>리깅</b><span>선착순 <span data-c="rigFreeTotal"></span>건 무료로 진행해요</span></li>
         </ul>
       </div>
       <p class="note">일러스트와 믹싱은 제공하지 않아요. 신청하시는 분이 준비해 주세요.</p>
@@ -326,19 +333,19 @@
         <p style="margin:6px 0 0" id="eventLine"></p>
         <ul>
           <li>리깅에는 파츠가 분리된 PSD 파일이 필요해요.</li>
-          <li>파츠 분리 파일이 없으면 1인당 10,000원에 파츠 분리도 해 드려요.</li>
+          <li>파츠 분리 파일이 없으면 1인당 <span data-c="perPartsPerson"></span>에 파츠 분리도 해 드려요.</li>
           <li class="warn">파츠 분리는 일러스트 원저작권자의 허락이 있어야 해요. 허락을 확인하지 못하면 진행하지 않아요.</li>
         </ul>
       </div>
 
       <h3>진행 순서</h3>
       <ol class="steps">
-        <li>신청</li><li>자료 확인·상담</li><li>결제</li><li>작업</li><li>시안 전달</li><li>수정 (최대 2회)</li><li>최종 전달</li>
+        <li>신청</li><li>자료 확인·상담</li><li>결제</li><li>작업</li><li>시안 전달</li><li>수정 (최대 <span data-c="revisions"></span>회)</li><li>최종 전달</li>
       </ol>
 
       <h3>수정 안내</h3>
       <ul class="plain">
-        <li>수정은 총 2회까지 가능해요.</li>
+        <li>수정은 총 <span data-c="revisions"></span>회까지 가능해요.</li>
         <li>수정 사항은 한 번에 모아서 보내 주세요. 나눠서 보내시면 각각 1회로 셉니다.</li>
         <li>작가 실수로 생긴 수정은 횟수에서 빼지 않아요. (오탈자, 가사 누락, 싱크 오류, 요청과 다른 부분 등)</li>
         <li>컨셉이나 구성을 통째로 바꾸는 요청은 수정 범위에 들어가지 않아요.</li>
@@ -349,12 +356,13 @@
     <section class="panel" id="p-port" aria-labelledby="h-port">
       <h2 id="h-port">포트폴리오</h2>
       <p class="lead">양옆 버튼을 눌러 다른 작업물도 볼 수 있어요.</p>
+      <div class="reel-cats" id="reelCats" role="group" aria-label="작업물 종류"></div>
       <div class="reel" id="reel" role="region" aria-roledescription="carousel" aria-label="포트폴리오 영상" tabindex="-1">
         <div class="reel-view" id="reelView"><div class="reel-track" id="reelTrack"></div></div>
         <button type="button" class="reel-btn prev" id="reelPrev" aria-label="이전 영상">◀</button>
         <button type="button" class="reel-btn next" id="reelNext" aria-label="다음 영상">▶</button>
       </div>
-      <div class="reel-meta"><p id="reelTitle"></p><span id="reelCount"></span></div>
+      <div class="reel-meta"><p><span class="reel-cat" id="reelCat"></span><span id="reelTitle"></span></p><span id="reelCount"></span></div>
       <div class="reel-dots" id="reelDots"></div>
     </section>
 
@@ -364,10 +372,10 @@
       <p class="lead">아래 항목 외에는 추가금이 없어요.</p>
       <div class="box">
         <table class="prices">
-          <tr><th>기본<small>1인, 5분 이내</small></th><td>50,000원</td></tr>
-          <tr><th>인원 추가<small>1인당</small></th><td>+20,000원</td></tr>
-          <tr><th>5분 초과<small>1분당, 남는 초는 1분으로 올려 계산</small></th><td>+5,000원</td></tr>
-          <tr><th>파츠 분리<small>리깅할 때, 파츠 분리 PSD가 없으면 1인당</small></th><td>+10,000원</td></tr>
+          <tr><th>기본<small>1인, <span data-c="baseMinutes"></span>분 이내</small></th><td><span data-c="basePrice"></span></td></tr>
+          <tr><th>인원 추가<small>1인당</small></th><td>+<span data-c="perExtraPerson"></span></td></tr>
+          <tr><th><span data-c="baseMinutes"></span>분 초과<small>1분당, 남는 초는 1분으로 올려 계산</small></th><td>+<span data-c="perExtraMinute"></span></td></tr>
+          <tr><th>파츠 분리<small>리깅할 때, 파츠 분리 PSD가 없으면 1인당</small></th><td>+<span data-c="perPartsPerson"></span></td></tr>
           <tr><th>리깅<small id="rigPriceNote"></small></th><td id="rigPriceCell"></td></tr>
         </table>
       </div>
@@ -396,7 +404,7 @@
               <span>리깅 희망<small id="rigHint"></small></span><span class="knob"></span>
             </button>
             <button type="button" class="switch" role="switch" aria-checked="false" id="swParts" disabled>
-              <span>파츠 분리도 필요해요<small>파츠 분리 PSD가 없을 때, 1인당 10,000원</small></span><span class="knob"></span>
+              <span>파츠 분리도 필요해요<small>파츠 분리 PSD가 없을 때, 1인당 <span data-c="perPartsPerson"></span></small></span><span class="knob"></span>
             </button>
             <div class="consent" id="consent">
               파츠 분리는 일러스트 원저작권자(일러스트 작가님)의 허락이 있어야 진행할 수 있어요.
@@ -509,8 +517,8 @@
           <li class="warn">파츠 분리와 리깅은 원저작권자의 허락을 받은 일러스트만 진행해요. 허락과 관련해 생기는 문제의 책임은 신청자분께 있어요.</li>
           <li>프로젝트 원본 파일은 드리지 않아요.</li>
           <li>무단 2차 가공, 재배포, AI 학습 이용을 금지해요.</li>
-          <li>환불: 작업 시작 전에는 전액 환불해 드려요. 작업 시작 후에는 <span class="placeholder">[부분 환불 / 환불 불가]</span>예요.</li>
-          <li><span class="placeholder">[7일]</span> 넘게 연락이 닿지 않으면 그때까지의 작업물로 마감할 수 있어요.</li>
+          <li>환불: 작업 시작 전에는 전액 환불해 드려요. 작업 시작 후에는 <span data-c="refundAfterStart"></span>로 진행해요.</li>
+          <li><span data-c="contactDays"></span>일 넘게 연락이 닿지 않으면 그때까지의 작업물로 마감할 수 있어요.</li>
         </ul>
       </div>
     </section>
@@ -525,6 +533,9 @@
    여기만 고치면 돼요
    ========================================================= */
 const CONFIG = {
+  // 구글 시트 주소 중 /d/ 와 /edit 사이의 글자. 시트에 적은 값이 아래 기본값보다 우선해요.
+  sheetId: "1slMzhxSYlvc_TalOn8fTfb1C_SLxTUgDX58rlRAFVtw",
+
   artistName: "휘비",
 
   basePrice: 50000,        // 기본가 (1인, 5분 이내)
@@ -536,6 +547,9 @@ const CONFIG = {
 
   workDays: 14,            // 결제일로부터 작업 기간
   slotsPerMonth: 2,        // 한 달에 받는 건수
+  revisions: 2,            // 수정 횟수
+  refundAfterStart: "부분 환불", // 작업 시작 후 환불 안내
+  contactDays: 7,          // 연락이 닿지 않을 때 마감하는 기간(일)
 
   rigFreeTotal: 3,         // 리깅 무료 이벤트 총 건수
   rigFreeUsed: 0,          // 지금까지 사용된 건수 (신청 받을 때마다 +1)
@@ -545,9 +559,12 @@ const CONFIG = {
   bookings: [
     // { start: "2026-12-03" },
   ],
-  // 포트폴리오 영상: 유튜브 링크(일반·쇼츠·youtu.be 모두 가능) 또는 mp4 주소
+  // 포트폴리오: 시트를 못 불러올 때 대신 보여 줄 목록
   portfolio: [
-    // { url: "https://www.youtube.com/watch?v=영상ID", title: "곡명 - 커버 PV" },
+    { category: "일러스트 완성본", url: "https://youtu.be/gMc6X0W8asc", title: "캐릭터 일러스트 및 리깅 완성본" },
+    { category: "리깅 완성본", url: "https://youtu.be/27J5EjgPtnA", title: "캐릭터 리깅 완성본" },
+    { category: "리깅 완성본", url: "https://youtu.be/Mqh8UiJbMIU", title: "캐릭터 리깅 완성본" },
+    { category: "리깅 완성본", url: "https://www.youtube.com/watch?v=upB0e5llOWg", title: "캐릭터 리깅 완성본" },
   ],
 
   // 휴무일
@@ -569,17 +586,29 @@ const fmtDate = d => `${d.getMonth() + 1}월 ${d.getDate()}일 (${WEEK[d.getDay(
 const rigLeft = () => Math.max(0, CONFIG.rigFreeTotal - CONFIG.rigFreeUsed);
 
 /* ---------- 공통 문구 ---------- */
-$("artistLine").textContent = `${CONFIG.artistName} 작가`;
-$("ruleName").textContent = CONFIG.artistName;
-$("factRig").textContent = rigLeft() ? `리깅 무료 ${rigLeft()}건 남음` : "리깅 이벤트 마감";
-$("seats").innerHTML = Array.from({ length: CONFIG.rigFreeTotal }, (_, i) =>
-  `<i class="${i < CONFIG.rigFreeUsed ? "used" : ""}"></i>`).join("");
-$("eventLine").textContent = rigLeft()
-  ? `선착순 ${CONFIG.rigFreeTotal}건까지 리깅을 무료로 해 드려요. 지금 ${rigLeft()}건 남았어요.`
-  : `이벤트가 마감됐어요. 리깅은 ${CONFIG.rigAfterEvent}로 안내해 드려요.`;
-$("rigPriceNote").textContent = rigLeft() ? `선착순 ${CONFIG.rigFreeTotal}건 이벤트, ${rigLeft()}건 남음` : "이벤트 마감";
-$("rigPriceCell").textContent = rigLeft() ? "무료" : CONFIG.rigAfterEvent;
-$("rigHint").textContent = rigLeft() ? `이벤트 무료, ${rigLeft()}건 남음` : CONFIG.rigAfterEvent;
+const workPeriod = () => CONFIG.workDays % 7 ? `${CONFIG.workDays}일` : `${CONFIG.workDays / 7}주`;
+const FMT = {
+  basePrice: won, perExtraMinute: won, perExtraPerson: won, perPartsPerson: won,
+  workPeriod: () => workPeriod(),
+};
+function renderStatic() {
+  document.querySelectorAll("[data-c]").forEach(el => {
+    const k = el.dataset.c, f = FMT[k];
+    el.textContent = f ? f(CONFIG[k]) : String(CONFIG[k]);
+  });
+  $("artistLine").textContent = `${CONFIG.artistName} 작가`;
+  $("ruleName").textContent = CONFIG.artistName;
+  $("factRig").textContent = rigLeft() ? `리깅 무료 ${rigLeft()}건 남음` : "리깅 이벤트 마감";
+  $("seats").innerHTML = Array.from({ length: CONFIG.rigFreeTotal }, (_, i) =>
+    `<i class="${i < CONFIG.rigFreeUsed ? "used" : ""}"></i>`).join("");
+  $("eventLine").textContent = rigLeft()
+    ? `선착순 ${CONFIG.rigFreeTotal}건까지 리깅을 무료로 해 드려요. 지금 ${rigLeft()}건 남았어요.`
+    : `이벤트가 마감됐어요. 리깅은 ${CONFIG.rigAfterEvent}로 안내해 드려요.`;
+  $("rigPriceNote").textContent = rigLeft() ? `선착순 ${CONFIG.rigFreeTotal}건 이벤트, ${rigLeft()}건 남음` : "이벤트 마감";
+  $("rigPriceCell").textContent = rigLeft() ? "무료" : CONFIG.rigAfterEvent;
+  $("rigHint").textContent = rigLeft() ? `이벤트 무료, ${rigLeft()}건 남음` : CONFIG.rigAfterEvent;
+}
+renderStatic();
 
 /* ---------- 아트머그 자동 높이 (artmug-parent.js와 짝) ---------- */
 // 아트머그 페이지에 artmug-parent.js가 있으면 iframe 높이를 내용에 맞추고 스크롤바를 하나로 만들어요.
@@ -715,15 +744,40 @@ const revealer = new IntersectionObserver(entries => {
 document.querySelectorAll(".reveal").forEach(el => revealer.observe(el));
 
 /* ---------- 포트폴리오 ---------- */
-const reel = { i: 0, items: CONFIG.portfolio.filter(v => v && v.url) };
+const reel = { i: 0, all: [], items: [], cat: "전체" };
+const okUrl = u => /^https?:\/\//i.test(String(u || "").trim());
 const ytId = url => { const m = String(url).match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([\w-]{11})/); return m ? m[1] : null; };
 const isFile = url => /\.(mp4|webm|mov)(\?|#|$)/i.test(url);
-const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const driveId = url => { const m = String(url).match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]{20,})/); return m ? m[1] : null; };
+const imgSrc = url => {
+  const d = driveId(url);
+  if (d) return `https://drive.google.com/thumbnail?id=${d}&sz=w1600`;
+  return /\.(jpe?g|png|gif|webp|avif)(\?|#|$)/i.test(url) ? url : null;
+};
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function setPortfolio(list) {
+  reel.all = list.filter(v => v && okUrl(v.url)).map(v => ({ url: String(v.url).trim(), title: v.title || "", category: v.category || "" }));
+  const cats = [...new Set(reel.all.map(v => v.category).filter(Boolean))];
+  if (!cats.includes(reel.cat)) reel.cat = "전체";
+  $("reelCats").innerHTML = cats.length > 1 ? ["전체", ...cats].map(c =>
+    `<button type="button" data-cat="${esc(c)}" aria-pressed="${c === reel.cat}">${esc(c)}</button>`).join("") : "";
+  renderReel();
+}
+$("reelCats").addEventListener("click", e => {
+  const b = e.target.closest("button[data-cat]");
+  if (!b) return;
+  reel.cat = b.dataset.cat;
+  $("reelCats").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderReel();
+});
 
 function slideIdle(v) {
+  const img = imgSrc(v.url);
+  if (img) return `<img src="${esc(img)}" alt="${esc(v.title || "포트폴리오 이미지")}" loading="lazy">`;
   if (isFile(v.url)) return `<video src="${esc(v.url)}" controls preload="metadata" playsinline></video>`;
   const id = ytId(v.url);
-  const bg = id ? ` style="background-image:url('https://i.ytimg.com/vi/${id}/hqdefault.jpg')"` : "";
+  const bg = id ? ` style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"` : "";
   return `<button type="button" class="facade"${bg} aria-label="${esc(v.title || "영상")} 재생"><span class="play"></span></button>`;
 }
 function slidePlay(v) {
@@ -733,17 +787,20 @@ function slidePlay(v) {
 }
 
 function renderReel() {
+  reel.items = reel.cat === "전체" ? reel.all : reel.all.filter(v => v.category === reel.cat);
+  reel.i = 0;
   const n = reel.items.length;
   if (!n) {
-    $("reelTrack").innerHTML = `<div class="slide"><div class="reel-empty">영상이 곧 올라와요.</div></div>`;
+    $("reelTrack").style.transform = "";
+    $("reelTrack").innerHTML = `<div class="slide"><div class="reel-empty">작업물이 곧 올라와요.</div></div>`;
     $("reelPrev").hidden = $("reelNext").hidden = true;
-    $("reelTitle").textContent = ""; $("reelCount").textContent = ""; $("reelDots").innerHTML = "";
+    $("reelCat").textContent = ""; $("reelTitle").textContent = ""; $("reelCount").textContent = ""; $("reelDots").innerHTML = "";
     return;
   }
   $("reelTrack").innerHTML = reel.items.map((v, i) =>
     `<div class="slide" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${n}" data-s="${i}">${slideIdle(v)}</div>`).join("");
   $("reelDots").innerHTML = n > 1 ? reel.items.map((v, i) =>
-    `<button type="button" data-d="${i}" aria-label="${i + 1}번째 영상 보기"></button>`).join("") : "";
+    `<button type="button" data-d="${i}" aria-label="${i + 1}번째 작업물 보기"></button>`).join("") : "";
   $("reelPrev").hidden = $("reelNext").hidden = n < 2;
   showSlide(0);
 }
@@ -768,7 +825,9 @@ function showSlide(i) {
   });
   $("reelDots").querySelectorAll("button").forEach((b, j) =>
     j === reel.i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
-  $("reelTitle").textContent = reel.items[reel.i].title || "";
+  const v = reel.items[reel.i];
+  $("reelCat").textContent = reel.cat === "전체" ? v.category : "";
+  $("reelTitle").textContent = v.title;
   $("reelCount").textContent = n > 1 ? `${reel.i + 1} / ${n}` : "";
 }
 
@@ -802,9 +861,9 @@ function quote() {
   const s = state;
   const lenSec = s.min * 60 + s.sec;
   const overMin = Math.ceil(Math.max(0, lenSec - CONFIG.baseMinutes * 60) / 60);
-  const rows = [["기본 (1인, 5분 이내)", CONFIG.basePrice]];
+  const rows = [[`기본 (1인, ${CONFIG.baseMinutes}분 이내)`, CONFIG.basePrice]];
   if (s.people > 1) rows.push([`인원 추가 ${s.people - 1}명`, (s.people - 1) * CONFIG.perExtraPerson]);
-  if (overMin > 0) rows.push([`5분 초과 ${overMin}분`, overMin * CONFIG.perExtraMinute]);
+  if (overMin > 0) rows.push([`${CONFIG.baseMinutes}분 초과 ${overMin}분`, overMin * CONFIG.perExtraMinute]);
   let rigText = null;
   if (s.rig) {
     rigText = rigLeft() ? "무료" : CONFIG.rigAfterEvent;
@@ -859,12 +918,16 @@ const today = new Date(); today.setHours(0, 0, 0, 0);
 let view = new Date(today.getFullYear(), today.getMonth(), 1);
 let picked = null;
 
-const busySet = new Set();
-CONFIG.bookings.forEach(b => {
-  const s = parse(b.start);
-  for (let i = 0; i < CONFIG.workDays; i++) busySet.add(keyOf(addDays(s, i)));
-});
-const closedSet = new Set(CONFIG.closedDays);
+let busySet = new Set(), closedSet = new Set();
+function rebuildSchedule() {
+  busySet = new Set();
+  CONFIG.bookings.forEach(b => {
+    const s = parse(b.start);
+    for (let i = 0; i < CONFIG.workDays; i++) busySet.add(keyOf(addDays(s, i)));
+  });
+  closedSet = new Set(CONFIG.closedDays);
+}
+rebuildSchedule();
 const bookedIn = (y, m) => CONFIG.bookings.filter(b => { const d = parse(b.start); return d.getFullYear() === y && d.getMonth() === m; }).length;
 
 function renderCal() {
@@ -1011,11 +1074,116 @@ $("copyBtn").onclick = async () => {
   }
 };
 
+/* ---------- 구글 시트 연동 ---------- */
+// 시트의 '포트폴리오'(첫 번째 탭), '설정', '일정' 탭을 읽어서 페이지에 반영해요.
+// 시트를 못 불러오면 위 CONFIG 값으로 보여 줘요.
+const SETTING_KEYS = {
+  "작가명": ["artistName", "text"],
+  "기본가격": ["basePrice", "num"],
+  "기본길이(분)": ["baseMinutes", "num"],
+  "초과1분당가격": ["perExtraMinute", "num"],
+  "인원추가1인당": ["perExtraPerson", "num"],
+  "파츠분리1인당": ["perPartsPerson", "num"],
+  "최대인원": ["maxPeople", "num"],
+  "작업기간(일)": ["workDays", "num"],
+  "월슬롯": ["slotsPerMonth", "num"],
+  "수정횟수": ["revisions", "num"],
+  "리깅무료총건수": ["rigFreeTotal", "num"],
+  "리깅무료사용건수": ["rigFreeUsed", "num"],
+  "리깅이벤트종료후안내": ["rigAfterEvent", "text"],
+  "작업시작후환불": ["refundAfterStart", "text"],
+  "연락두절기간(일)": ["contactDays", "num"],
+};
+const squash = t => String(t == null ? "" : t).replace(/\s+/g, "");
+
+let sheetSeq = 0;
+function loadTab(query) {
+  return new Promise((resolve, reject) => {
+    const cb = "__pvSheet" + (++sheetSeq);
+    const sc = document.createElement("script");
+    const done = () => { clearTimeout(timer); delete window[cb]; sc.remove(); };
+    const timer = setTimeout(() => { done(); reject(new Error("timeout")); }, 10000);
+    window[cb] = resp => {
+      done();
+      if (!resp || resp.status === "error" || !resp.table) return reject(new Error("sheet error"));
+      const cols = resp.table.cols.map(c => squash(c.label));
+      const rows = (resp.table.rows || []).map(r => (r.c || []).map(c => (c ? (c.v != null ? c.v : c.f) : null)));
+      resolve({ cols, rows });
+    };
+    sc.onerror = () => { done(); reject(new Error("load error")); };
+    const tqx = encodeURIComponent(`out:json;responseHandler:${cb}`);
+    sc.src = `https://docs.google.com/spreadsheets/d/${CONFIG.sheetId}/gviz/tq?tqx=${tqx}&headers=1&${query}&t=${Math.floor(Date.now() / 60000)}`;
+    document.head.appendChild(sc);
+  });
+}
+const col = (t, name) => t.cols.indexOf(squash(name));
+function toDateKey(v) {
+  if (v == null) return null;
+  let m = String(v).match(/^Date\((\d+),(\d+),(\d+)/);
+  if (m) return `${m[1]}-${pad(+m[2] + 1)}-${pad(+m[3])}`;
+  m = String(v).match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+  return m ? `${m[1]}-${pad(+m[2])}-${pad(+m[3])}` : null;
+}
+
+function applyPortfolio(t) {
+  const c = col(t, "카테고리"), l = col(t, "링크"), d = col(t, "설명");
+  if (l < 0) return false;
+  setPortfolio(t.rows.map(r => ({ category: c >= 0 ? r[c] : "", url: r[l], title: d >= 0 ? r[d] : "" })));
+  return true;
+}
+function applySettings(t) {
+  // 1행: 항목 이름, 2행: 값 (가로로 적기)
+  const row = t.rows[0];
+  if (!row) return false;
+  let hit = 0;
+  t.cols.forEach((name, i) => {
+    const def = SETTING_KEYS[name], v = row[i];
+    if (!def || v == null || v === "") return;
+    if (def[1] === "num") {
+      const n = Number(String(v).replace(/[^\d.]/g, ""));
+      if (/\d/.test(String(v)) && Number.isFinite(n)) { CONFIG[def[0]] = n; hit++; }
+    } else { CONFIG[def[0]] = String(v).trim(); hit++; }
+  });
+  CONFIG.maxPeople = Math.max(1, CONFIG.maxPeople);
+  CONFIG.rigFreeUsed = Math.min(CONFIG.rigFreeUsed, CONFIG.rigFreeTotal);
+  return hit > 0;
+}
+function applySchedule(t) {
+  const g = col(t, "구분"), d = col(t, "날짜");
+  if (g < 0 || d < 0) return false;
+  const bookings = [], closed = [];
+  t.rows.forEach(r => {
+    const key = toDateKey(r[d]), kind = squash(r[g]);
+    if (!key) return;
+    if (kind === "작업") bookings.push({ start: key });
+    else if (kind === "휴무") closed.push(key);
+  });
+  CONFIG.bookings = bookings;
+  CONFIG.closedDays = closed;
+  return true;
+}
+
+function loadSheet() {
+  if (!CONFIG.sheetId) return;
+  Promise.allSettled([
+    loadTab("gid=0").then(applyPortfolio),
+    loadTab("sheet=" + encodeURIComponent("설정")).then(applySettings),
+    loadTab("sheet=" + encodeURIComponent("일정")).then(applySchedule),
+  ]).then(() => {
+    state.people = Math.min(state.people, CONFIG.maxPeople);
+    renderStatic();
+    rebuildSchedule();
+    renderCal();
+    renderCalc();
+  });
+}
+
 /* ---------- 시작 ---------- */
-renderReel();
+setPortfolio(CONFIG.portfolio);
 renderCalc();
 renderCal();
 setActive(0);
+loadSheet();
 </script>
 </body>
 </html>
