@@ -49,7 +49,7 @@
   .hero .by{margin:6px 0 0;color:var(--muted);font-size:14px}
   .price-tag{text-align:right}
   .price-tag strong{display:block;font-size:clamp(24px,4.4vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
-  .price-tag span{color:var(--muted);font-size:13px}
+  .price-tag > span{color:var(--muted);font-size:13px}
 
   .caption{
     display:inline-block;margin:18px 0 0;padding:7px 14px;border-radius:6px;
@@ -121,34 +121,42 @@
   .plain li{margin:5px 0}
 
   /* 포트폴리오 */
-  .reel{position:relative}
-  .reel-view{position:relative;overflow:hidden;border-radius:var(--radius-l);background:var(--ink);aspect-ratio:16/9;touch-action:pan-y}
-  .reel-track{display:flex;height:100%;transition:transform .45s cubic-bezier(.3,.7,.2,1)}
-  .slide{flex:0 0 100%;height:100%;position:relative}
-  .slide iframe,.slide video{display:block;width:100%;height:100%;border:0;background:#000}
-  .facade{display:block;width:100%;height:100%;padding:0;border:0;background:var(--ink) center/cover no-repeat;position:relative}
-  .facade::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,27,64,0) 55%,rgba(33,27,64,.55))}
+  .reel-cats{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 12px;padding:0 2px;border-bottom:1.5px solid var(--line)}
+  .reel-cats:empty{display:none}
+  .reel-cats button{position:relative;padding:8px 0 10px;border:0;background:none;font-weight:700;font-size:15px;color:var(--muted)}
+  .reel-cats button[aria-pressed="true"]{color:var(--ink)}
+  .reel-cats button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1.5px;height:3px;border-radius:3px;background:var(--pink)}
+  .screen{position:relative;border-radius:var(--radius-l) var(--radius-l) 0 0;overflow:hidden;background:#000}
+  .screen-view{position:relative;aspect-ratio:16/9;touch-action:pan-y}
+  .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+  .slide.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+  .slide iframe,.slide video,.slide img{display:block;width:100%;height:100%;border:0;background:#000}
+  .slide img{object-fit:contain}
+  .facade{display:block;width:100%;height:100%;padding:0;border:0;background:#000 center/cover no-repeat;position:relative}
   .play{position:absolute;left:50%;top:50%;z-index:1;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:var(--pink);box-shadow:0 6px 20px rgba(240,64,138,.45);transition:transform .2s}
   .play::before{content:"";position:absolute;left:27px;top:21px;border-style:solid;border-width:13px 0 13px 20px;border-color:transparent transparent transparent #fff}
   .facade:hover .play{transform:scale(1.07)}
   .reel-empty{display:grid;place-items:center;height:100%;padding:20px;color:#CFCAE8;text-align:center;font-size:14px}
-  .reel-btn{position:absolute;top:50%;z-index:2;width:48px;height:48px;margin-top:-24px;border:0;border-radius:50%;background:var(--card);color:var(--ink);font-size:14px;box-shadow:0 6px 16px -4px rgba(33,27,64,.4)}
-  .reel-btn.prev{left:-16px}
-  .reel-btn.next{right:-16px}
-  .reel-btn[hidden]{display:none}
-  .reel-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:14px 2px 0}
-  .reel-meta p{margin:0;font-weight:700;font-size:16px}
-  .reel-meta span{flex:none;color:var(--muted);font-size:13.5px;font-weight:600}
-  .reel-cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-  .reel-cats:empty{display:none}
-  .reel-cats button{padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-weight:600;font-size:14px}
-  .reel-cats button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
-  .reel-cat{display:inline-block;margin:0 8px 0 0;padding:2px 9px;border-radius:6px;background:var(--pink-wash);color:var(--pink-text);font-size:12.5px;font-weight:700;vertical-align:2px}
-  .reel-cat:empty{display:none}
-  .slide img{display:block;width:100%;height:100%;object-fit:contain;background:var(--ink)}
-  .reel-dots{display:flex;gap:6px;margin:10px 2px 0}
-  .reel-dots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:var(--line);transition:width .25s,background .25s}
-  .reel-dots button[aria-current="true"]{width:24px;background:var(--pink)}
+  .hud{position:absolute;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;font-size:12.5px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+  .hud span:empty{display:none}
+  .hud .rec{display:inline-flex;align-items:center;gap:6px}
+  .hud .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink)}
+  .sub{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);max-width:calc(100% - 40px);margin:0;padding:6px 14px;border-radius:6px;background:rgba(33,27,64,.88);color:#fff;font-weight:700;font-size:15px;line-height:1.4;text-align:center;pointer-events:none}
+  .sub:empty{display:none}
+  .screen-view.playing .hud,.screen-view.playing .sub{display:none}
+  .strip-row{display:flex;align-items:stretch;background:#17122E;border-radius:0 0 var(--radius-l) var(--radius-l);overflow:hidden}
+  .strip-btn{flex:none;width:52px;border:0;background:#211B40;color:#fff;font-size:14px}
+  .strip-btn:hover{background:#2E2754}
+  .strip-btn[hidden]{display:none}
+  .strip{position:relative;flex:1;display:flex;gap:8px;overflow-x:auto;padding:16px 10px;scrollbar-width:none;scroll-behavior:smooth}
+  .strip::-webkit-scrollbar{display:none}
+  .strip::before,.strip::after{content:"";position:absolute;left:0;min-width:100%;width:var(--strip-w,100%);height:6px;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.2) 6px 14px)}
+  .strip::before{top:5px}
+  .strip::after{bottom:5px}
+  .cell{position:relative;flex:0 0 112px;aspect-ratio:16/9;padding:0;border:2px solid transparent;border-radius:4px;background:#2E2754 center/cover no-repeat;opacity:.5;transition:opacity .2s,border-color .2s}
+  .cell:hover{opacity:.8}
+  .cell[aria-current="true"]{opacity:1;border-color:var(--pink)}
+  .cell i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;color:#fff;font-size:13px}
 
   /* 가격표 */
   .prices{width:100%;border-collapse:collapse}
@@ -259,9 +267,9 @@
     .calc,.cal-wrap,.form-grid{grid-template-columns:1fr}
     .receipt{position:static}
     .scope li{grid-template-columns:1fr;gap:0}
-    .reel-btn{width:40px;height:40px;margin-top:-20px}
-    .reel-btn.prev{left:8px}
-    .reel-btn.next{right:8px}
+    .strip-btn{width:38px}
+    .cell{flex-basis:84px}
+    .sub{font-size:13px;bottom:10px}
     .play{width:56px;height:56px;margin:-28px 0 0 -28px}
     .play::before{left:22px;top:17px;border-width:11px 0 11px 17px}
     .marks button{font-size:10.5px;letter-spacing:-.03em}
@@ -355,15 +363,20 @@
     <!-- 포트폴리오 -->
     <section class="panel" id="p-port" aria-labelledby="h-port">
       <h2 id="h-port">포트폴리오</h2>
-      <p class="lead">양옆 버튼을 눌러 다른 작업물도 볼 수 있어요.</p>
+      <p class="lead">아래 필름에서 작업물을 고르거나 양옆 버튼으로 넘겨 보세요.</p>
       <div class="reel-cats" id="reelCats" role="group" aria-label="작업물 종류"></div>
-      <div class="reel" id="reel" role="region" aria-roledescription="carousel" aria-label="포트폴리오 영상" tabindex="-1">
-        <div class="reel-view" id="reelView"><div class="reel-track" id="reelTrack"></div></div>
-        <button type="button" class="reel-btn prev" id="reelPrev" aria-label="이전 영상">◀</button>
-        <button type="button" class="reel-btn next" id="reelNext" aria-label="다음 영상">▶</button>
+      <div class="screen" id="reel" role="region" aria-roledescription="carousel" aria-label="포트폴리오" tabindex="-1">
+        <div class="screen-view" id="reelView">
+          <div id="reelTrack"></div>
+          <div class="hud"><span class="rec" id="reelCat"></span><span id="reelCount"></span></div>
+          <p class="sub" id="reelTitle"></p>
+        </div>
       </div>
-      <div class="reel-meta"><p><span class="reel-cat" id="reelCat"></span><span id="reelTitle"></span></p><span id="reelCount"></span></div>
-      <div class="reel-dots" id="reelDots"></div>
+      <div class="strip-row">
+        <button type="button" class="strip-btn" id="reelPrev" aria-label="이전 작업물">◀</button>
+        <div class="strip" id="reelDots" role="group" aria-label="작업물 목록"></div>
+        <button type="button" class="strip-btn" id="reelNext" aria-label="다음 작업물">▶</button>
+      </div>
     </section>
 
     <!-- 가격·견적 -->
@@ -622,16 +635,23 @@ function sendHeight() {
   const h = Math.ceil(document.querySelector(".app").getBoundingClientRect().height);
   const targets = embed.origin ? [embed.origin] : PARENT_ORIGINS;
   targets.forEach(o => { try { parent.postMessage({ source: "pv-commission", type: "height", height: h }, o); } catch (_) {} });
+  sendLayout();
+}
+// 아트머그 페이지에 고정 메뉴를 띄우는 데 필요한 정보 (섹션 이름과 위치)
+function sendLayout() {
+  if (!embed.on || typeof PAGES === "undefined") return;
+  const nav = $("timeline");
+  parent.postMessage({
+    source: "pv-commission", type: "layout",
+    navTop: nav.offsetTop, navHeight: nav.offsetHeight,
+    sections: PAGES.map(p => ({ name: p.name, top: Math.round($("p-" + p.id).getBoundingClientRect().top + scrollY) })),
+  }, embed.origin);
 }
 if (inFrame && "ResizeObserver" in window) new ResizeObserver(sendHeight).observe(document.querySelector(".app"));
 
 function placeNav() {
-  const nav = $("timeline");
+  // 스크롤 중 고정 메뉴는 아트머그 페이지 쪽(artmug-parent.js)에서 띄워요.
   const appH = document.querySelector(".app").offsetHeight;
-  const natural = nav.offsetTop;
-  const off = Math.min(Math.max(0, -embed.iframeTop - natural), appH - natural - nav.offsetHeight);
-  nav.style.transform = off > 0 ? `translateY(${off}px)` : "";
-  nav.classList.toggle("stuck", off > 0);
 
   // 빠르게 건너뛴 부분도 나타나게
   const viewTop = -embed.iframeTop, viewBottom = viewTop + embed.vh;
@@ -780,6 +800,11 @@ function slideIdle(v) {
   const bg = id ? ` style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)"` : "";
   return `<button type="button" class="facade"${bg} aria-label="${esc(v.title || "영상")} 재생"><span class="play"></span></button>`;
 }
+function thumbOf(v) {
+  const id = ytId(v.url);
+  if (id) return `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+  return imgSrc(v.url);
+}
 function slidePlay(v) {
   const id = ytId(v.url);
   const src = id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1` : v.url;
@@ -790,17 +815,19 @@ function renderReel() {
   reel.items = reel.cat === "전체" ? reel.all : reel.all.filter(v => v.category === reel.cat);
   reel.i = 0;
   const n = reel.items.length;
+  $("reelView").classList.remove("playing");
   if (!n) {
-    $("reelTrack").style.transform = "";
-    $("reelTrack").innerHTML = `<div class="slide"><div class="reel-empty">작업물이 곧 올라와요.</div></div>`;
+    $("reelTrack").innerHTML = `<div class="slide on"><div class="reel-empty">작업물이 곧 올라와요.</div></div>`;
     $("reelPrev").hidden = $("reelNext").hidden = true;
     $("reelCat").textContent = ""; $("reelTitle").textContent = ""; $("reelCount").textContent = ""; $("reelDots").innerHTML = "";
     return;
   }
   $("reelTrack").innerHTML = reel.items.map((v, i) =>
     `<div class="slide" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${n}" data-s="${i}">${slideIdle(v)}</div>`).join("");
-  $("reelDots").innerHTML = n > 1 ? reel.items.map((v, i) =>
-    `<button type="button" data-d="${i}" aria-label="${i + 1}번째 작업물 보기"></button>`).join("") : "";
+  $("reelDots").innerHTML = reel.items.map((v, i) => {
+    const t = thumbOf(v);
+    return `<button type="button" class="cell" data-d="${i}" aria-label="${i + 1}번째 작업물 보기${v.title ? ": " + esc(v.title) : ""}"${t ? ` style="background-image:url(${esc(t)})"` : ""}>${t ? "" : "<i>▶</i>"}</button>`;
+  }).join("");
   $("reelPrev").hidden = $("reelNext").hidden = n < 2;
   showSlide(0);
 }
@@ -817,18 +844,23 @@ function showSlide(i) {
       const vid = old.querySelector("video");
       if (vid) vid.pause(); else if (old.querySelector("iframe")) old.innerHTML = slideIdle(reel.items[prev]);
     }
+    $("reelView").classList.remove("playing");
   }
-  $("reelTrack").style.transform = `translateX(-${reel.i * 100}%)`;
   $("reelTrack").querySelectorAll(".slide").forEach((el, j) => {
+    el.classList.toggle("on", j === reel.i);
     el.setAttribute("aria-hidden", j !== reel.i);
     el.inert = j !== reel.i;
   });
-  $("reelDots").querySelectorAll("button").forEach((b, j) =>
+  const strip = $("reelDots");
+  strip.querySelectorAll(".cell").forEach((b, j) =>
     j === reel.i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+  strip.style.setProperty("--strip-w", strip.scrollWidth + "px");
+  const cur = strip.querySelector('[aria-current="true"]');
+  if (cur) strip.scrollLeft = cur.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2;
   const v = reel.items[reel.i];
-  $("reelCat").textContent = reel.cat === "전체" ? v.category : "";
+  $("reelCat").textContent = v.category || "";
   $("reelTitle").textContent = v.title;
-  $("reelCount").textContent = n > 1 ? `${reel.i + 1} / ${n}` : "";
+  $("reelCount").textContent = n > 1 ? `${pad(reel.i + 1)} / ${pad(n)}` : "";
 }
 
 $("reelPrev").onclick = () => showSlide(reel.i - 1);
@@ -839,6 +871,7 @@ $("reelTrack").addEventListener("click", e => {
   if (!f) return;
   const slide = f.closest(".slide");
   slide.innerHTML = slidePlay(reel.items[+slide.dataset.s]);
+  $("reelView").classList.add("playing");
 });
 $("reel").addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") showSlide(reel.i - 1);
